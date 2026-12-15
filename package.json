@@ -1,0 +1,30 @@
+{
+  "name": "dify-browser-service",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node service.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "esbuild portal/dashboard.jsx --bundle --minify --legal-comments=eof --outfile=portal/build/dashboard.js",
+    "format:check": "prettier --check service.mjs src portal/*.jsx portal/style.css tests/*.mjs",
+    "check": "npm run format:check && npm test && npm run build",
+    "package": "sh deploy/package-plugin.sh"
+  },
+  "dependencies": {
+    "@novnc/novnc": "1.7.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "prettier": "3.10.2",
+    "playwright-core": "1.65.2"
+  },
+  "version": "0.0.1",
+  "license": "MIT",
+  "description": "User-scoped browser sessions and human handoff for Dify agents",
+  "engines": {
+    "node": ">=24"
+  }
+}

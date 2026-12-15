@@ -1,0 +1,9 @@
+[req]
+distinguished_name=dn
+x509_extensions=ext
+prompt=no
+[dn]
+CN=localhost
+[ext]
+subjectAltName=DNS:localhost,DNS:host.docker.internal,DNS:browser-auth,IP:127.0.0.1
+basicConstraints=critical,CA:TRUE

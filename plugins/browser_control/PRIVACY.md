@@ -1,0 +1,1 @@
+This tool sends the platform-provided Dify user ID and requested form operations to the configured Browser Service. The service holds the browser state and protected screenshots. Responses can include form content and private viewer URLs in chat. The plugin stores no conversation data. Never send verification codes or login credentials in tool arguments.

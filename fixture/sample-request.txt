@@ -1,0 +1,10 @@
+Repair request (fictional test data)
+Customer: Example Equipment Services
+Device serial number: DEMO-DEVICE-001
+Part number: DEMO-PART-042
+Requested completion date: 2027-02-08
+Priority: Urgent
+Contact email: maintenance@example.com
+Issue: The printer occasionally jams when feeding paper. Please inspect the feed roller and recommend a repair.
+Review notes: Leave blank for the operator.
+Submission: The agent may prefill the form. Only the operator may confirm and submit.

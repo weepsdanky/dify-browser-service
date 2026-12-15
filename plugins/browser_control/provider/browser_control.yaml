@@ -1,0 +1,23 @@
+identity:
+  author: browsercontrol
+  name: browser_control
+  label: {en_US: Browser Control}
+  description: {en_US: User-owned browser with human review}
+  icon: icon.svg
+credentials_for_provider:
+  endpoint:
+    type: text-input
+    required: true
+    label: {en_US: Browser Service origin}
+    placeholder: {en_US: "https://browser-api.example.org"}
+    help: {en_US: Use the API origin reachable from the plugin daemon}
+  secret:
+    type: secret-input
+    required: true
+    label: {en_US: App signing key}
+    help: {en_US: Use a separate 64-character hex key per app}
+tools:
+  - tools/browser_control.yaml
+extra:
+  python:
+    source: provider/browser_control.py

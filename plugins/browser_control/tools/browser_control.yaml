@@ -1,0 +1,46 @@
+identity:
+  name: browser_control
+  author: browsercontrol
+  label: {en_US: Browser Control}
+description:
+  human: {en_US: Open and prefill maintenance forms}
+  llm: "List owned browsers. Ask which browser and page to use or create. Always pass the selected IDs. Show viewer_url and stop at waiting. After manual release call observe before any action. Use the latest epoch. Never submit, ask for verification codes, or retry an uncertain action."
+parameters:
+  - name: op
+    type: string
+    required: true
+    label: {en_US: Operation}
+    human_description: {en_US: Browser operation}
+    llm_description: "One of list, new_browser, new_tab, select_tab, open, observe, fill, click, screenshot, handoff, status, close. Click only toggles details. Close only on explicit cancellation."
+    form: llm
+  - name: browser_id
+    type: string
+    required: false
+    label: {en_US: Browser ID}
+    human_description: {en_US: Browser returned by list or new_browser}
+    llm_description: "Required except for list and new_browser. Use the exact browser_id."
+    form: llm
+  - name: tab_id
+    type: string
+    required: false
+    label: {en_US: Page number}
+    human_description: {en_US: Page number within the chosen browser}
+    llm_description: "Exact tab number as a string for select_tab, open, observe, fill, click, screenshot and handoff."
+    form: llm
+  - name: epoch
+    type: string
+    required: false
+    label: {en_US: Control epoch}
+    human_description: {en_US: Latest control epoch}
+    llm_description: "Exact epoch as decimal string for new_tab, select_tab, fill, click, screenshot, handoff or close. Omit otherwise."
+    form: llm
+  - name: fields
+    type: string
+    required: false
+    label: {en_US: Form JSON}
+    human_description: {en_US: Seven maintenance fields as JSON}
+    llm_description: "Only for fill. JSON string with exactly seven string fields customer, device, part, date, priority, contact, issue."
+    form: llm
+extra:
+  python:
+    source: tools/browser_control.py

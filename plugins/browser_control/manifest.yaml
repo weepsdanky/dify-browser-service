@@ -1,0 +1,22 @@
+version: 0.0.1
+type: plugin
+author: browsercontrol
+name: browser_control
+label: {en_US: Browser Control}
+description:
+  en_US: Control a user-owned maintenance browser and request human review via noVNC.
+created_at: "2026-12-11T00:00:00Z"
+icon: icon.svg
+privacy: PRIVACY.md
+resource:
+  memory: 268435456
+plugins:
+  tools:
+    - provider/browser_control.yaml
+meta:
+  version: 0.0.1
+  arch: [amd64, arm64]
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main

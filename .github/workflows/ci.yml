@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check English-only repository text
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process'
+          import { readFileSync } from 'node:fs'
+          const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean)
+          for (const file of files) {
+            if (/\p{Script=Han}/u.test(file + readFileSync(file, 'utf8'))) {
+              console.error('Use English text in ' + file)
+              process.exitCode = 1
+            }
+          }
+          JS
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: |
+          python -m pip install ruff==0.17.7
+          ruff check deploy fixture plugins tests
+          ruff format --check deploy fixture plugins tests
+      - run: python -m compileall -q deploy fixture plugins tests
+      - run: |
+          for script in deploy/*.sh worker/*.sh; do sh -n "$script"; done
+      - run: git diff --exit-code

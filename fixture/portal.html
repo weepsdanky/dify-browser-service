@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Repair request | Local demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font:
+        16px system-ui,
+        sans-serif;
+      background: #f3f5f8;
+      color: #182337;
+      margin: 0;
+    }
+    header {
+      background: #16283f;
+      color: white;
+      padding: 10px 40px;
+    }
+    header small {
+      color: #bdd4ed;
+    }
+    main {
+      max-width: 1080px;
+      margin: 10px auto;
+      padding: 0 24px;
+    }
+    section {
+      background: white;
+      border: 1px solid #dce2ea;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 10px 0;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 0;
+    }
+    .note {
+      padding: 14px;
+      background: #fff5d9;
+      border-radius: 8px;
+      line-height: 1.7;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      font: inherit;
+      padding: 10px;
+      border: 1px solid #b4bdca;
+      border-radius: 6px;
+      margin: 8px 0;
+    }
+    textarea {
+      height: 75px;
+    }
+    button {
+      font: inherit;
+      background: #145be0;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      padding: 12px 22px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.4;
+    }
+    #status {
+      color: #145be0;
+      font-weight: 600;
+    }
+    #error {
+      color: #a52121;
+    }
+    .muted {
+      color: #657185;
+    }
+    pre {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+    #events {
+      line-height: 1.8;
+    }
+    .full {
+      grid-column: 1/-1;
+    }
+  </style>
+  <header>
+    <h1>Equipment repair request</h1>
+    <small>Local demo with fictional data. No production systems are connected.</small>
+  </header>
+  <main>
+    <div class="note">
+      Enter the demo code, let the agent prefill the form, then review and submit it yourself. This simulates a handoff
+      without a live CAPTCHA.
+    </div>
+    <section id="login">
+      <h2>Step 1. Verify access</h2>
+      <p>Enter the demo code directly in this browser. The agent will wait.</p>
+      <form id="loginForm">
+        <label
+          >Verification code<input
+            id="code"
+            type="password"
+            autocomplete="off"
+            required
+            placeholder="Enter the six-digit demo code" /></label
+        ><button>Open request</button>
+      </form>
+    </section>
+    <section id="work" hidden>
+      <h2>Step 2. Review the repair request</h2>
+      <details>
+        <summary id="details">Instructions</summary>
+        Date format YYYY-MM-DD
+      </details>
+      <p id="status">Draft awaiting input</p>
+      <form id="ticketForm">
+        <div class="grid">
+          <label>Customer<input name="customer" required /></label
+          ><label>Device serial number<input name="device" required /></label>
+          <label>Part number<input name="part" required /></label
+          ><label
+            >Requested completion date<input name="date" type="text" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" required
+          /></label>
+          <label
+            >Priority<select name="priority" required>
+              <option value="">Select priority</option>
+              <option>Normal</option>
+              <option>Urgent</option>
+            </select></label
+          ><label>Contact email<input name="contact" type="email" required /></label>
+          <label class="full">Issue<textarea name="issue" required></textarea></label
+          ><label class="full"
+            >Review notes<input name="review" placeholder="For the operator, e.g. Confirmed pickup on Tuesday"
+          /></label>
+        </div>
+        <p class="note">The agent stops after prefilling. Review every field before submitting this demo request.</p>
+        <label style="margin: 18px 0"
+          ><input id="checked" type="checkbox" required style="width: auto" /> I have reviewed this demo request and
+          confirm submission.</label
+        ><button id="submit">Submit demo request</button>
+      </form>
+    </section>
+    <section id="receipt" hidden>
+      <h2>Request submitted | Receipt</h2>
+      <pre id="record"></pre>
+    </section>
+    <p id="error"></p>
+    <section>
+      <h2>Activity</h2>
+      <p class="muted">
+        The server records sign-in and submission events. The change count does not identify who edited the form.
+      </p>
+      <div id="events">Waiting for sign-in. No request created.</div>
+      <p id="changes"></p>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id)
+    let changes = 0
+    function show(s) {
+      $('login').hidden = !!s.authenticated
+      $('work').hidden = !s.authenticated || !!s.ticket
+      $('receipt').hidden = !s.ticket
+      if (s.ticket) $('record').textContent = JSON.stringify(s.ticket, null, 2)
+      if (s.events)
+        $('events').replaceChildren(
+          ...s.events.map((e) => {
+            const p = document.createElement('div')
+            p.textContent = e.time + ' — ' + e.action
+            return p
+          }),
+        )
+    }
+    async function post(path, data) {
+      $('error').textContent = ''
+      const r = await fetch(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+      const s = await r.json()
+      if (!r.ok) {
+        $('error').textContent = s.error
+        return
+      }
+      show(s)
+    }
+    $('loginForm').onsubmit = (e) => {
+      e.preventDefault()
+      post('/login', { code: $('code').value })
+    }
+    $('ticketForm').oninput = () => {
+      $('status').textContent = 'Draft updated. Not submitted.'
+      $('changes').textContent = 'Field changes: ' + ++changes
+    }
+    $('ticketForm').onsubmit = (e) => {
+      e.preventDefault()
+      post('/submit', Object.fromEntries(new FormData(e.target)))
+    }
+    fetch('/state')
+      .then((r) => r.json())
+      .then(show)
+  </script>
+</html>
