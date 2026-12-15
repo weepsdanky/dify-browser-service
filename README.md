@@ -16,7 +16,11 @@ Give a Dify agent an isolated Chromium browser and let a signed-in user take con
 
 Conversations belonging to the same app user can reuse a browser. Separate browsers have separate profiles. Tabs within one browser share cookies and control. Human control pauses agent access to the whole browser.
 
-## Quick start
+## Dify Cloud
+
+[Import the Agent package](https://github.com/weepsdanky/dify-browser-service/releases/download/v0.0.1/browser-control.ifpkg) and follow the [Cloud setup and demo guide](docs/cloud.md). The package includes the Skill, system prompt and tool reference. Supply your own service and credentials.
+
+## Self-hosted quick start
 
 Use Node.js 24, npm, Python 3.12, OpenSSL, a local Linux Docker engine or Docker Desktop, and the Dify plugin CLI. A published Dify app with authenticated Web App users is needed for the chat flow.
 

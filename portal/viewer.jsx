@@ -24,7 +24,7 @@ export function Viewer() {
       e.status === 404
         ? 'This desktop has closed or your account does not have access.'
         : e.status === 401
-          ? 'Sign in with the Dify account that owns this browser.'
+          ? 'Sign in with the account that owns this browser.'
           : 'The connection or control state changed. Try again.',
     )
   }

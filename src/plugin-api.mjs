@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { check, isUuid, same, sign, verifyDifyAppEndUser } from './auth.mjs'
 
+import { cloudGrant } from './cloud.mjs'
+
 const verifiedEndUsers = new Map()
 
 export function portalAppCode(requested) {
@@ -16,6 +18,7 @@ export function portalAppCode(requested) {
 // operator-approved EndUser->Account map (`users`) or dynamic verification of
 // authenticated non-anonymous Dify Web App EndUsers (`app_api_key` + `app_code`).
 export function loadGrants() {
+  if (process.env.CLOUD_ACCESS_DIR) return [cloudGrant(process.env.CLOUD_ACCESS_DIR)]
   const path = process.env.PLUGIN_GRANTS || '.local/plugin-grants.json'
   let grants
   try {

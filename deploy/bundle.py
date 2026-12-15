@@ -37,16 +37,16 @@ with ZipFile(skill, "w", ZIP_DEFLATED) as archive:
 files = """
 LICENSE README.md THIRD_PARTY_NOTICES.md SECURITY.md CONTRIBUTING.md
 licenses/Apache-2.0.txt licenses/Playwright-NOTICE.txt licenses/React-MIT.txt
-docs/plugin.md docs/architecture.md docs/deployment.md
+docs/cloud.md docs/agent-prompt.md docs/plugin.md docs/architecture.md docs/deployment.md
 .dockerignore .gitignore .prettierrc.json .env.example ruff.toml
 service.mjs package.json package-lock.json
-src/auth.mjs src/control.mjs src/plugin-api.mjs src/portal.mjs src/worker.mjs
+deploy/cloud.mjs src/cloud.mjs src/auth.mjs src/control.mjs src/plugin-api.mjs src/portal.mjs src/worker.mjs
 deploy/manage.sh deploy/openssl.cnf deploy/package-plugin.sh deploy/bundle.py
 worker/Dockerfile worker/run.sh worker/seccomp.json
 fixture/server.py fixture/portal.html fixture/sample-request.txt
 portal/dashboard.jsx portal/index.html portal/shared.jsx portal/style.css portal/viewer.jsx
 skill/browser-plugin/SKILL.md
-tests/auth.test.mjs tests/lifecycle.mjs tests/plugin_smoke.py tests/directory.mjs
+tests/cloud.test.mjs tests/auth.test.mjs tests/lifecycle.mjs tests/plugin_smoke.py tests/directory.mjs
 tests/isolation.mjs tests/operator.mjs tests/published-tabs.mjs tests/readonly.mjs
 tests/verify.mjs tests/view.mjs tests/web.mjs
 """.split()

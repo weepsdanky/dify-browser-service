@@ -39,7 +39,7 @@ export function Login({ onLogin, hidden = false }) {
         onLogin(Object.fromEntries(new FormData(e.currentTarget)))
       }}
     >
-      <h2>Sign in with your Dify account</h2>
+      <h2>Sign in to Browser Service</h2>
       <label>
         Email
         <input name="email" type="email" required autoComplete="username" />

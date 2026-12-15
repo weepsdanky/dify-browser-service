@@ -8,6 +8,8 @@ import { startPortal } from './src/portal.mjs'
 
 import { loadGrants, pluginGrant, pluginActor } from './src/plugin-api.mjs'
 
+import { cloudPortal, requestBinding } from './src/cloud.mjs'
+const cloudDir = process.env.CLOUD_ACCESS_DIR
 const seen = new Map()
 let timer,
   portal,
@@ -36,6 +38,7 @@ const api = createServer(async (req, res) => {
     )
     seen.set(nonce, Date.now())
     if (probe === true) return res.end(JSON.stringify({ ok: true }))
+    if (cloudDir && action?.op === 'list') requestBinding(cloudDir, grant, actor)
     const verifiedActor = await pluginActor(grant, actor)
     res.end(JSON.stringify(await tool(verifiedActor, action)))
   } catch (e) {
@@ -55,7 +58,7 @@ accessSync('.local/code')
 
 api.listen(bindPort, bindHost, async () => {
   await cleanup()
-  portal = startPortal()
+  portal = startPortal(cloudDir ? cloudPortal(cloudDir) : undefined)
   await once(portal, 'listening')
   ready = true
   console.log('scheduler ready')
